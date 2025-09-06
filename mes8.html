@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes 8</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d6eaf8;
+            text-align: center;
+            padding: 20px;
+            color: #212f3c;
+        }
+        h1 {
+            color: #154360;
+        }
+        h2 {
+            margin-tp: 30px;
+            color: #1b4f72;
+        }
+        p {
+            font-size: 1.1em;
+            padding: 0 10px;
+        }
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .foto {
+            margin: 10px;
+            max-width: 200px;
+        }
+        .foto img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .foto p {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .momentos {
+            background-color: #aed6f1;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        .separador {
+            font-size: 2em;
+            margin: 30px 0 10px;
+        }
+        a.volver {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            background-color: #aed6f1;
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: black;
+            font-size: 1em;
+        }
+.botones-meses {
+  margin-top: 60px;
+}
+
+        video {
+  width: 70%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  background: #000;
+  max-width: 800px;
+}
+
+        }
+    </style>
+</head>
+<body>
+    <h1> <marquee>💙 Mes 8 - 6 de Mayo 2025 💙 </marquee></h1>
+
+    <p>Amor, este mes fue único porque cumplí un sueño: ver a Katy Perry, mi cantante favorita. Pero desde el principio supe que no quería vivirlo sola, porque no hay nadie más con quien lo quisiera compartir. Por eso compré los boletos del primer día para los dos, porque quería que tú estuvieras a mi lado en un momento que jamás voy a olvidar. Ese día fue mío, pero también fue nuestro, y así se quedó guardado en mi corazón. Sin contar que al día siguiente fuiste estafado con tal para que yo lo volviera a virir, realmente nadie me va a amar como tú y no amaré a nadie como a ti!💖
+
+Gracias por acompañarme desde la fila, por cuidar mi lugar, por asegurarte de que nadie arruinara mi momento y por grabar todo para que lo pueda revivir mil veces. Nadie hubiera hecho lo que tú hiciste por mí, y de verdad eso me hizo sentir tan amada y cuidada.
+
+Ese concierto fue un sueño cumplido, pero el verdadero tesoro fue tenerte conmigo, compartiéndolo. Te amo, y quiero que así sea siempre: que cada sueño mío también sea tuyo, porque no quiero compartirlos con nadie más que contigo. 💙✨ </p>
+
+<div class="separador">📸</div>
+<h2>Fotos del mes</h2>
+<div class="fotos-mes8">
+  <div class="foto"><img src="mes8_1.jpg" alt="Foto 1"></div>
+  <div class="foto"><img src="mes8_2.jpg" alt="Foto 2"></div>
+  <div class="foto"><img src="mes8_3.jpg" alt="Foto 3"></div>
+  <div class="foto"><img src="mes8_4.jpg" alt="Foto 4"></div>
+  <div class="foto"><img src="mes8_5.jpg" alt="Foto 5"></div>
+  <div class="foto"><img src="mes8_6.jpg" alt="Foto 6"></div>
+</div>
+
+<style>
+.fotos-mes8 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px auto;
+  max-width: 900px;
+}
+
+.foto {
+  position: relative;
+  width: 200px;
+  height: 260px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s ease;
+  display: block;
+}
+
+/* 💡 Efecto luces neón al tocar/pasar */
+.foto:hover img {
+  filter: brightness(1.3) saturate(1.5) hue-rotate(25deg);
+  transform: scale(1.07);
+  box-shadow: 0 0 20px #ff69b4, 0 0 40px #00ffff, 0 0 60px #ff69b4;
+}
+</style>
+
+
+   <div class="separador">🎲</div>
+<h2>Momentos del mes</h2>
+<div class="ruleta-random">
+  <button onclick="girarRuleta()">🎡 Gira la ruleta 🎡</button>
+  <div id="resultadoRandom" class="resultado-random">
+    <p>Da clic para descubrir el random del mes </p>
+  </div>
+</div>
+
+<style>
+.ruleta-random {
+  text-align: center;
+  margin: 20px auto;
+}
+
+.ruleta-random button {
+  padding: 10px 20px;
+  font-size: 1.1em;
+  background-color: #aed6f1;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.ruleta-random button:hover {
+  transform: scale(1.05);
+  background-color: #d6eaf8;
+}
+
+/* 🎡 Recuadro circular */
+.resultado-random {
+  margin-top: 20px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle at center, #ffffff 70%, #aed6f1);
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 15px;
+  overflow: hidden;
+}
+
+.resultado-random p {
+  font-size: 1em;
+  margin: 0;
+}
+
+.resultado-random img {
+  width: 80%;
+  max-width: 180px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+</style>
+
+<script>
+function girarRuleta() {
+  const opciones = [
+    '<p> Tu primera Jaiba Jersey! Prometo comprarte más CUANDO VAYAS a Tampico.</p><img src="random1_m7.jpg">',
+    '<p> Cuando pensé que nos íbamos a quedar sin lugar en la fila pero tú ya estabas listo para pelear por mí.</p><img src="random2_m7.jpg">',
+    '<p> Tu vas por los partidos, yo por la comida.</p><img src="random3_m7.jpg">',
+    '<p> Fue un lindo día random después de mi semana 5</p><img src="random4_m7.jpg">'
+  ];
+
+  const randomIndex = Math.floor(Math.random() * opciones.length);
+  document.getElementById("resultadoRandom").innerHTML = opciones[randomIndex];
+}
+</script>
+
+
+    <div class="separador">🎥</div>
+    <h2>I Love you For Life... ALL MY LIFETIMES</h2>
+    <video controls>
+        <source src="video_mes8.mp4" type="video/mp4">
+        Tu navegador no puede reproducir el video.
+    </video>
+
+<div class="botones-meses">
+  <a class="volver" href="mes7.html">← Mes anterior</a>
+  <a class="volver" href="index.html">Página principal</a>
+  <a class="volver" href="mes9.html">Siguiente mes →</a>
+</div>
+
+
+</body>
+</html>

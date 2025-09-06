@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mes 11 — Magia a Distancia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fuentes mágicas -->
+  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --azul-cielo:#d6eaf8;
+      --azul-oscuro:#154360;
+      --azul-medio:#1b4f72;
+      --panel:#ffffffE6;
+      --boton:#aed6f1;
+      --brillo:#ffd54f;
+      --rosa-kiss:#ff4f87;
+      /* ← Ajusta aquí el tamaño máximo del video */
+      --video-max: 360px;
+    }
+
+    /* ===== Base (tema Disney suave) ===== */
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Quicksand", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1000px 500px at 50% -10%, #eaf4ff 0%, var(--azul-cielo) 55%, #cfe3fb 100%);
+      color:#212f3c;
+      text-align:center;
+      padding:20px;
+      overflow-x:hidden;
+    }
+    /* estrellitas sutiles */
+    body::before{
+      content:"";
+      position:fixed; inset:0; pointer-events:none; z-index:-1;
+      background:
+        radial-gradient(2px 2px at 20% 35%, #fff 70%, transparent 71%),
+        radial-gradient(1.6px 1.6px at 60% 70%, #fff 70%, transparent 71%),
+        radial-gradient(1.4px 1.4px at 80% 20%, #fff 70%, transparent 71%),
+        radial-gradient(1.2px 1.2px at 35% 80%, #fff 70%, transparent 71%);
+      opacity:.45;
+    }
+
+    h1{
+      font-family:"Parisienne", cursive;
+      color:var(--azul-oscuro);
+      font-size:clamp(28px, 6vw, 48px);
+      margin:0 0 6px;
+      letter-spacing:.02em;
+      text-shadow:0 2px 0 rgba(255,255,255,.6);
+    }
+    h2{
+      margin-top:30px;
+      color:var(--azul-medio);
+      position:relative;
+      display:inline-block;
+    }
+    h2::after{
+      content:"✨";
+      position:absolute;
+      right:-28px; top:-8px;
+      animation:twinkle 1.8s ease-in-out infinite;
+    }
+    @keyframes twinkle{
+      0%,100%{opacity:.3; transform:translateY(0)}
+      50%{opacity:1; transform:translateY(-2px)}
+    }
+
+    .momentos{
+      background:var(--panel);
+      border-radius:15px;
+      padding:15px;
+      margin:20px auto;
+      max-width:760px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1);
+      line-height:1.7;
+    }
+
+    .separador{
+      font-size:2em;
+      margin:30px 0 10px;
+    }
+
+    a.volver{
+      display:inline-block;
+      margin-top:30px;
+      text-decoration:none;
+      background-color:var(--boton);
+      padding:10px 20px;
+      border-radius:10px;
+      color:black;
+      font-size:1em;
+      transition:transform .2s, background .2s;
+    }
+    a.volver:hover{ transform:scale(1.03); background-color:#dff0ff; }
+    .botones-meses{ margin-top:40px; }
+
+    /* ===== Boleto mágico (flip) ===== */
+    .boleto-wrap{
+      display:flex; justify-content:center; margin:16px 0 0;
+    }
+    .boleto{ width:320px; height:150px; perspective:1000px; }
+    .boleto-inner{
+      position:relative; width:100%; height:100%;
+      transform-style:preserve-3d;
+      transition:transform .6s ease;
+      cursor:pointer;
+    }
+    .boleto.activo .boleto-inner{ transform:rotateY(180deg); }
+    .boleto-cara{
+      position:absolute; inset:0; backface-visibility:hidden;
+      border-radius:14px;
+      background:linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
+      border:2px dashed #91c8f6;
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+      display:flex; align-items:center; justify-content:center; padding:14px;
+    }
+    .boleto-cara h3{ margin:0 0 6px; color:var(--azul-oscuro); font-weight:700;}
+    .boleto-cara p{ margin:0; color:var(--azul-medio); font-size:.95em;}
+    .boleto-cara.back{
+      transform:rotateY(180deg);
+      background:linear-gradient(135deg, #e8f4ff 0%, #ffffff 100%);
+      border-style:solid;
+    }
+    /* brillitos */
+    .brillitos{ position:relative; }
+    .brillitos::before,.brillitos::after{
+      content:"✨"; position:absolute; color:var(--brillo); font-size:18px; opacity:.9;
+      animation:flotar 2.2s ease-in-out infinite alternate;
+    }
+    .brillitos::before{ top:-6px; left:-10px; }
+    .brillitos::after{ bottom:-6px; right:-10px; animation-delay:.8s; }
+    @keyframes flotar{ from{transform:translateY(0)} to{transform:translateY(-4px)} }
+
+    /* ===== Galería de BESITOS (sin texto) ===== */
+    .galeria{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+      gap:14px;
+      width:min(1000px, 92vw);
+      margin:10px auto 0;
+    }
+    .kiss-card{
+      position:relative;
+      background:#ffffffcc;
+      border-radius:14px;
+      padding:8px;
+      box-shadow:0 3px 10px rgba(0,0,0,.12);
+      overflow:hidden;
+      transition:transform .2s ease, box-shadow .25s ease;
+    }
+    .kiss-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 6px 16px rgba(0,0,0,.16);
+    }
+    .kiss-card img{
+      width:100%; height:200px; object-fit:cover; border-radius:10px; display:block;
+      filter:saturate(1.05);
+    }
+    /* Sellitos 💋 */
+    .kiss-card::before,
+    .kiss-card::after{
+      content:"💋";
+      position:absolute;
+      font-size:clamp(22px, 4.2vw, 28px);
+      opacity:.9;
+      text-shadow:0 2px 0 rgba(255,255,255,.6);
+      animation:pulse 2.2s ease-in-out infinite;
+    }
+    .kiss-card:nth-child(1)::before{ top:8px; left:10px; transform:rotate(-10deg); }
+    .kiss-card:nth-child(1)::after{ bottom:10px; right:12px; transform:rotate(8deg); }
+    .kiss-card:nth-child(2)::before{ top:10px; right:14px; transform:rotate(14deg); }
+    .kiss-card:nth-child(2)::after{ bottom:12px; left:14px; transform:rotate(-6deg); }
+    .kiss-card:nth-child(3)::before{ top:12px; left:12px; transform:rotate(6deg); }
+    .kiss-card:nth-child(3)::after{ bottom:10px; right:10px; transform:rotate(-12deg); }
+    .kiss-card:nth-child(4)::before{ top:6px; right:12px; transform:rotate(-8deg); }
+    .kiss-card:nth-child(4)::after{ bottom:14px; left:10px; transform:rotate(10deg); }
+    .kiss-card:nth-child(5)::before{ top:8px; left:16px; transform:rotate(8deg); }
+    .kiss-card:nth-child(5)::after{ bottom:12px; right:14px; transform:rotate(-6deg); }
+    .kiss-card:nth-child(6)::before{ top:10px; right:16px; transform:rotate(-12deg); }
+    .kiss-card:nth-child(6)::after{ bottom:12px; left:12px; transform:rotate(12deg); }
+
+    @keyframes pulse{
+      0%,100%{ transform:scale(1); opacity:.9 }
+      50%{ transform:scale(1.12); opacity:1 }
+    }
+
+    /* ===== VIDEO DEL MES (arreglado y compacto) ===== */
+    .video-box{
+      width:min(var(--video-max), 92vw);
+      margin:10px auto 0;
+      background:#000;
+      border-radius:14px;
+      overflow:hidden;           /* redondeado real en iOS */
+      box-shadow:0 6px 16px rgba(0,0,0,.18);
+    }
+    .video-box video{
+      display:block;
+      width:100%;
+      height:auto;               /* respeta la proporción original */
+      outline:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Responsive */
+    @media (max-width:600px){
+      .kiss-card img{ height:170px; }
+      .boleto{ width:280px; height:140px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1><marquee>💙 Mes 11 — 6 de Agosto 2025 💙</marquee></h1>
+
+  <div class="momentos">
+    <p>
+      Este mes estuvimos la mayor parte separados por vacaciones:
+      yo me regresé a Tampico y tú te fuiste a Disney. Estuvimos lejos y sí… te extrañé muchísimo.
+      Pero amé verte feliz, escuchar tus historias, tus videos y sentir que me llevabas contigo desde la distancia.
+    </p>
+    <p>
+      Gracias por seguir cuidándome aun cuando no estábamos en la misma ciudad. Y lo digo aquí,
+      con glitter y estrellitas: <em>muy pronto iremos tú y yo juntos</em>, cuando vivamos juntitos.
+      Ese viaje será nuestro — con fotos, desfiles, oídos de Mickey y muchos “te amo” en cada fila. ✨
+    </p>
+  </div>
+
+  <!-- Boleto mágico -->
+  <div class="separador">🎟️</div>
+  <h2>Boleto mágico (tócalo)</h2>
+  <div class="boleto-wrap">
+    <div class="boleto" id="boleto">
+      <div class="boleto-inner">
+        <div class="boleto-cara brillitos">
+          <div>
+            <h3>Entrada Mágica</h3>
+            <p>Recuerdo de tus días en Disney ✨</p>
+          </div>
+        </div>
+        <div class="boleto-cara back">
+          <div>
+            <h3>Nuestro próximo viaje</h3>
+            <p>Válido por: <strong>Disney, tú y yo</strong> — cuando vivamos juntitos 💙</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Galería de besitos: sin texto -->
+  <div class="separador">💋</div>
+  <h2>Besitos del mes (para ti)</h2>
+  <div class="galeria">
+    <div class="kiss-card"><img src="mes11_1.jpg" alt="Besito 1" loading="lazy"></div>
+    <div class="kiss-card"><img src="mes11_2.jpg" alt="Besito 2" loading="lazy"></div>
+    <div class="kiss-card"><img src="mes11_3.jpg" alt="Besito 3" loading="lazy"></div>
+    <div class="kiss-card"><img src="mes11_4.jpg" alt="Besito 4" loading="lazy"></div>
+    <div class="kiss-card"><img src="mes11_5.jpg" alt="Besito 5" loading="lazy"></div>
+    <div class="kiss-card"><img src="mes11_6.jpg" alt="Besito 6" loading="lazy"></div>
+  </div>
+
+  <div class="separador">💖</div>
+  <h2>Momentos lindos</h2>
+  <div class="momentos">
+    <p>
+      El momento más lindo fue cuando por fin volvimos a estar juntos.
+      Me recibiste con un abrazo que me quitó todos los días de distancia y con
+      mi <strong>Zaoski Bolsa</strong> llena de detalles que compraste pensando en mí, porque me extrañabas.
+      Cada cosita tenía tu esencia y me hizo sonreír. Fue como abrir un montón de “te amo”.
+      Gracias por elegirme incluso cuando no estoy, y por traerme un pedacito de tu viaje
+      para sentirnos cerquita otra vez. 💙
+    </p>
+  </div>
+
+  <div class="separador">🎥</div>
+  <h2>Extrañando tu castrosidad (si pero nunca lo diré en voz alta)</h2>
+  <!-- CONTENEDOR COMPACTO DEL VIDEO -->
+  <div class="video-box">
+    <video id="videoMes11" controls playsinline preload="metadata" poster="">
+      <source src="video_mes11.mp4" type="video/mp4">
+      Tu navegador no puede reproducir el video.
+    </video>
+  </div>
+
+  <div class="botones-meses">
+    <a class="volver" href="mes10.html">← Mes anterior</a>
+    <a class="volver" href="index.html">Página principal</a>
+    <a class="volver" href="mes12.html">Siguiente mes →</a>
+  </div>
+
+
+  <script>
+    // Flip del boleto mágico
+    document.getElementById('boleto').addEventListener('click', function(){
+      this.classList.toggle('activo');
+    });
+  </script>
+</body>
+</html>

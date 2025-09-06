@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes 7</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d6eaf8;
+            text-align: center;
+            padding: 20px;
+            color: #212f3c;
+        }
+        h1 {
+            color: #154360;
+        }
+        h2 {
+            margin-tp: 30px;
+            color: #1b4f72;
+        }
+        p {
+            font-size: 1.1em;
+            padding: 0 10px;
+        }
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .foto {
+            margin: 10px;
+            max-width: 200px;
+        }
+        .foto img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .foto p {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .momentos {
+            background-color: #aed6f1;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        .separador {
+            font-size: 2em;
+            margin: 30px 0 10px;
+        }
+        a.volver {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            background-color: #aed6f1;
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: black;
+            font-size: 1em;
+        }
+.botones-meses {
+  margin-top: 60px;
+}
+
+        video {
+  width: 70%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  background: #000;
+  max-width: 800px;
+}
+
+        }
+    </style>
+</head>
+<body>
+    <h1> <marquee>💙 Mes 7 - 6 de Abril 2025 💙 </marquee></h1>
+
+    <p> Amor, este mes fue increíble porque estuvo lleno de cosas que amo compartir contigo: dormir juntos, ir a clases, conciertos, partidos y todos esos lugares que disfrutamos los dos. Gracias por acompañarme y hacer de cada momento algo especial, desde lo más simple hasta lo más emocionante.
+
+Nunca voy a olvidar esa semana en el Tec, porque fue la mejor que he tenido y todo porque estabas ahí conmigo en el mismo salón. Gracias también por llevarme a ver a Olivia Rodrigo y por llevarme a ver a Green Day. Amé verte tan feliz, como niño chiquito y tener a mi Costalito elevando tu outfit porque Cruz Azul de por vida obvio <3.
+
+Te amo con locura, gracias por regalarme un mes más a tu lado lleno de recuerdos que quiero guardar para siempre. </p>
+
+
+    <div class="separador">📸</div>
+<h2>Foto del mes</h2>
+<div class="foto-del-mes">
+  <img src="foto_mes7.jpg" alt="Foto del mes">
+  <p>
+    La elegí porque refleja lo feliz que me haces: tu cara de emoción en el concierto con Costalito,
+    tu outfit y la alegría de estar contigo en todo lo que te gusta y me hace más feliz💙.
+  </p>
+</div>
+
+<style>
+.foto-del-mes {
+  max-width: 350px;              /* 📏 más pequeño */
+  margin: 20px auto;
+  background: rgba(255,255,255,0.85);
+  border-radius: 15px;
+  padding: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.4s ease;
+  text-align: center;
+}
+
+/* ✨ Brillo en TODO el bloque */
+.foto-del-mes:hover {
+  box-shadow: 0 0 25px 6px rgba(173, 216, 230, 0.9);
+  transform: scale(1.03);
+}
+
+.foto-del-mes img {
+  width: 90%;                   /* 📏 más pequeña dentro del bloque */
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto 10px;
+}
+</style>
+
+
+<div class="separador">🪙</div>
+<h2>Tesoro del mes</h2>
+<div class="tesoro">
+  <!-- Cofre cerrado -->
+  <div class="cofre" onclick="abrirTesoro()">
+    🧰<br>
+    <small>Haz clic para abrir el tesoro</small>
+  </div>
+
+  <!-- Contenido oculto -->
+  <div class="contenido-tesoro" id="contenidoTesoro">
+    <img src="tesoro_mes7.jpg" alt="Tesoro del mes" />
+    <p>Este es mi tesoro del mes: esta foto contigo, porque refleja todo lo feliz que me haces ✨💙.</p>
+  </div>
+</div>
+
+<style>
+.tesoro {
+  margin: 20px auto;
+  text-align: center;
+}
+
+.cofre {
+  font-size: 3em;
+  cursor: pointer;
+  background: #fff;
+  border: 2px solid #ccc;
+  border-radius: 15px;
+  padding: 20px;
+  max-width: 220px;
+  margin: 0 auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+
+.cofre:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px 5px rgba(173,216,230,0.8);
+}
+
+.contenido-tesoro {
+  display: none;
+  margin-top: 20px;
+}
+
+.contenido-tesoro img {
+  width: 80%;
+  max-width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+</style>
+
+<script>
+function abrirTesoro() {
+  const contenido = document.getElementById("contenidoTesoro");
+  contenido.style.display = "block";
+}
+</script>
+
+
+<div class="separador">🎥</div>
+<h2>Video del mes</h2>
+<video controls style="width: 60%; max-width: 300px; border-radius: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.2);">
+  <source src="video_mes7.mp4" type="video/mp4">
+  Tu navegador no puede reproducir el video.
+</video>
+
+
+<div class="botones-meses">
+  <a class="volver" href="mes6.html">← Mes anterior</a>
+  <a class="volver" href="index.html">Página principal</a>
+  <a class="volver" href="mes8.html">Siguiente mes →</a>
+</div>
+
+</body>
+</html>

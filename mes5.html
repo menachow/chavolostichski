@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes 5</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d6eaf8;
+            text-align: center;
+            padding: 20px;
+            color: #212f3c;
+        }
+        h1 {
+            color: #154360;
+        }
+        h2 {
+            margin-tp: 30px;
+            color: #1b4f72;
+        }
+        p {
+            font-size: 1.1em;
+            padding: 0 10px;
+        }
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .foto {
+            margin: 10px;
+            max-width: 200px;
+        }
+        .foto img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .foto p {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .momentos {
+            background-color: #aed6f1;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        .separador {
+            font-size: 2em;
+            margin: 30px 0 10px;
+        }
+        a.volver {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            background-color: #aed6f1;
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: black;
+            font-size: 1em;
+        }
+.botones-meses {
+  margin-top: 60px;
+}
+
+
+.carrete-container {
+  overflow: hidden;
+  width: 100%;
+  padding: 20px 0;
+  position: relative;
+}
+
+.carrete {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: moverCarrete 30s linear infinite;
+}
+
+.fotograma {
+  border: 6px double black;
+  padding: 5px;
+  background: repeating-linear-gradient(
+    to right,
+    black 0 4px,
+    transparent 4px 8px
+  );
+  width: 160px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fotograma img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes moverCarrete {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.conversacion-container {
+  max-width: 400px;
+  margin: 30px auto;
+  background-color: #e5ddd5;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.mensaje {
+  padding: 10px 15px;
+  margin: 8px 0;
+  border-radius: 15px;
+  max-width: 80%;
+  word-wrap: break-word;
+}
+
+.enviado {
+  background-color: #dcf8c6;
+  align-self: flex-end;
+  margin-left: auto;
+  text-align: left;
+}
+
+.recibido {
+  background-color: #fff;
+  align-self: flex-start;
+  margin-right: auto;
+  text-align: left;
+}
+
+
+        video {
+  width: 70%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  background: #000;
+  max-width: 800px;
+}
+
+.cartitas-container {
+  position: relative;
+  height: 250px;
+  background: #aed6f1;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 30px auto;
+  max-width: 600px;
+}
+
+.cartita {
+  position: absolute;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  animation: flotarCartita 12s ease-in-out infinite;
+  font-size: 1em;
+  color: #154360;
+  opacity: 0;
+}
+
+@keyframes flotarCartita {
+  0% { transform: translateY(100%); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translateY(-50px); opacity: 1; }
+  90% { opacity: 0; }
+  100% { transform: translateY(-200px); opacity: 0; }
+}
+
+
+        }
+    </style>
+</head>
+<body>
+    <h1> <marquee>💙 Mes 5 - 6 de Febrero 2025 💙 </marquee></h1>
+
+    <p> Gracias por permitirme acompañarte en un momento tan delicado, por abrir tu corazón conmigo y dejarme ser ese espacio donde puedes soltar, sentir y descansar. Mi amor por ti crece con cada instante compartido, incluso en los silencios. Tal vez no te lo dije en su momento, pero lo sentí profundamente: estoy aquí para ti, siempre. <br> <br>
+
+Nunca dudes que puedes contar conmigo. A veces solo tienes que pedirlo, y otras, ni siquiera eso… porque aún cuando no digas nada, yo estaré. Quiero ser ese refugio al que puedas volver cuando el mundo pese demasiado, ese rincón seguro donde puedas ser tú, sin miedo, sin juicios. Y aunque a veces te cueste recibir esta forma de amor, aunque creas que no deberías o que es demasiado, yo me quedaré. Porque no hay nada que desee más que estar para ti, en todo y a pesar de todo. </p>
+
+    <div class="separador">📸</div>
+<h2>Fotos del mes</h2>
+<div class="carrete-container">
+  <div class="carrete">
+    <!-- Bloque original -->
+    <div class="fotograma"><img src="mes5_1.jpg" alt="Foto 1"></div>
+    <div class="fotograma"><img src="mes5_2.jpg" alt="Foto 2"></div>
+    <div class="fotograma"><img src="mes5_3.jpg" alt="Foto 3"></div>
+    <div class="fotograma"><img src="mes5_4.jpg" alt="Foto 4"></div>
+    <div class="fotograma"><img src="mes5_5.jpg" alt="Foto 5"></div>
+    <div class="fotograma"><img src="mes5_6.jpg" alt="Foto 6"></div>
+    <div class="fotograma"><img src="mes5_7.jpg" alt="Foto 7"></div>
+    <div class="fotograma"><img src="mes5_8.jpg" alt="Foto 8"></div>
+    <div class="fotograma"><img src="mes5_9.jpg" alt="Foto 9"></div>
+    <div class="fotograma"><img src="mes5_10.jpg" alt="Foto 10"></div>
+
+    <!-- Duplicado para efecto loop sin cortes -->
+    <div class="fotograma"><img src="mes5_1.jpg" alt="Foto 1"></div>
+    <div class="fotograma"><img src="mes5_2.jpg" alt="Foto 2"></div>
+    <div class="fotograma"><img src="mes5_3.jpg" alt="Foto 3"></div>
+    <div class="fotograma"><img src="mes5_4.jpg" alt="Foto 4"></div>
+    <div class="fotograma"><img src="mes5_5.jpg" alt="Foto 5"></div>
+    <div class="fotograma"><img src="mes5_6.jpg" alt="Foto 6"></div>
+    <div class="fotograma"><img src="mes5_7.jpg" alt="Foto 7"></div>
+    <div class="fotograma"><img src="mes5_8.jpg" alt="Foto 8"></div>
+    <div class="fotograma"><img src="mes5_9.jpg" alt="Foto 9"></div>
+    <div class="fotograma"><img src="mes5_10.jpg" alt="Foto 10"></div>
+  </div>
+</div>
+
+
+
+<div class="separador">💬</div>
+<h2>Conversación favorita</h2>
+<div class="conversacion-container">
+  <div class="mensaje enviado">
+    Ya voy a volar (demostración gráfica) <br>
+    <img src="volarmes5.jpg" alt="volando" style="max-width: 150px; border-radius: 10px; margin-top: 5px;">
+  </div>
+
+  <div class="mensaje enviado">Te amo</div>
+  <div class="mensaje recibido">Te amo hermosa</div>
+
+  <div class="mensaje recibido">
+    Ya llegué a mi casa <br>
+    <img src="casames5.jpg" alt="casa" style="max-width: 150px; border-radius: 10px; margin-top: 5px;">
+  </div>
+
+  <div class="mensaje enviado">
+    Ya aterricé <br>
+    <img src="moquitomes5.jpg" alt="aterrizaje" style="max-width: 150px; border-radius: 10px; margin-top: 5px;">
+  </div>
+
+  <div class="mensaje enviado">Tengo moquitos?</div>
+</div>
+
+
+
+
+<div class="separador">💖</div>
+<h2>Momentos lindos</h2>
+<div class="cartitas-container">
+  <div class="cartita" style="left: 10%; animation-delay: 0s;">Amo tus abrazos</div>
+  <div class="cartita" style="left: 40%; animation-delay: 3s;">Siempre te elegiría otra vez</div>
+  <div class="cartita" style="left: 70%; animation-delay: 6s;">Gracias por ser tú</div>
+  <div class="cartita" style="left: 25%; animation-delay: 9s;">Me haces tan feliz</div>
+  <div class="cartita" style="left: 55%; animation-delay: 12s;">Contigo todo tiene sentido</div>
+</div>
+
+
+    <div class="separador">🎥</div>
+    <h2>Video del mes</h2>
+<p> No recuerdo que película estabamos viendo pero que miedoso eres amor. Veamos más películas de miedo :D, me gustó que te resguardaras en mi </p>
+  <video controls style="width: 30%;">
+    <source src="starmes5.mp4" type="video/mp4">
+    Tu navegador no puede reproducir el video.
+  </video>
+
+
+<div class="botones-meses">
+  <a class="volver" href="mes4.html">← Mes anterior</a>
+  <a class="volver" href="index.html">Página principal</a>
+  <a class="volver" href="mes6.html">Siguiente mes →</a>
+</div>
+
+
+</body>
+</html>

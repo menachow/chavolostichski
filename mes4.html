@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mes 4</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #d6eaf8;
+      text-align: center;
+      padding: 20px;
+      color: #212f3c;
+    }
+    h1 {
+      color: #154360;
+    }
+    h2 {
+      margin-tp: 30px;
+      color: #1b4f72;
+    }
+    p {
+      font-size: 1.1em;
+      padding: 0 10px;
+    }
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .foto {
+      margin: 10px;
+      max-width: 200px;
+    }
+    .foto img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .foto p {
+      font-size: 0.9em;
+      margin-top: 5px;
+    }
+    .momentos {
+      background-color: #aed6f1;
+      border-radius: 15px;
+      padding: 15px;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+    .separador {
+      font-size: 2em;
+      margin: 30px 0 10px;
+    }
+    a.volver {
+      display: inline-block;
+      margin-top: 30px;
+      text-decoration: none;
+      background-color: #aed6f1;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: black;
+      font-size: 1em;
+    }
+    .botones-meses {
+      margin-top: 60px;
+    }
+
+    video {
+      width: 70%;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      background: #000;
+      max-width: 800px;
+    }
+
+    .scrapbook {
+      padding: 30px;
+      text-align: center;
+    }
+
+    .pagina {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .foto {
+      width: 160px;
+      height: 160px;
+      background-color: #fff;
+      border: 2px dashed #ccc;
+      position: relative;
+      box-shadow: 4px 4px 10px rgba(0,0,0,0.15);
+      animation: pegar 0.8s ease both;
+    }
+
+    .foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .foto::before {
+      content: "";
+      position: absolute;
+      width: 40px;
+      height: 15px;
+      background: #f9d29d;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-5deg);
+      border-radius: 2px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    @keyframes pegar {
+      0% {
+        opacity: 0;
+        transform: scale(0.8) rotate(-3deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    /* Estrella fugaz animada */
+    
+.deseo-container {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  background: #aed6f1;
+  border-radius: 15px;
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+.estrella {
+  position: absolute;
+  top: 30px;
+  left: -100px;
+  width: 60px;
+  height: auto;
+  animation: cruzar 15s linear infinite;
+  z-index: 2;
+}
+
+@keyframes cruzar {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+  }
+  28% {
+    transform: translateX(600px) translateY(60px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(800px) translateY(100px);
+  }
+}
+
+.deseo-texto {
+  font-size: 1.2em;
+  color: #154360;
+  margin-top: 100px;
+  opacity: 0;
+  animation: mostrarFrase 14s linear infinite;
+}
+
+@keyframes mostrarFrase {
+  0%, 28% { opacity: 0; }
+  30%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+    @media (max-width: 600px) {
+      .foto {
+        width: 120px;
+        height: 120px;
+      }
+      .estrella {
+        width: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1><marquee>💙 Mes 4 - 6 de Enero 2025 💙</marquee></h1>
+  <p>Otra vez estuvimos separados pero te dejo todos estos besitos que te mandé para que los revivas :*</p>
+
+  <div class="separador">📸</div>
+  <h2>Fotos del mes</h2>
+  <div class="scrapbook">
+    <h2>📖 Recuerdos del mes 4</h2>
+    <div class="pagina">
+      <div class="foto"><img src="mes4_1.jpg"></div>
+      <div class="foto"><img src="mes4_2.jpg"></div>
+      <div class="foto"><img src="mes4_3.jpg"></div>
+      <div class="foto"><img src="mes4_4.jpg"></div>
+      <div class="foto"><img src="mes4_5.jpg"></div>
+      <div class="foto"><img src="mes4_6.jpg"></div>
+      <div class="foto"><img src="mes4_7.jpg"></div>
+      <div class="foto"><img src="mes4_12.jpg"></div>
+      <div class="foto"><img src="mes4_8.jpg"></div>
+      <div class="foto"><img src="mes4_9.jpg"></div>
+      <div class="foto"><img src="yotink.gif"></div>
+      <div class="foto"><img src="mes4_10.jpg"></div>
+      <div class="foto"><img src="mes4_11.jpg"></div>
+    </div>
+  </div>
+
+  <div class="separador">🎲</div>
+  <h2>Momentos randoms</h2>
+  <div class="momentos">
+    <p>Literal te mando una foto ríendome de ti y me dices que me parezco a ese gato lol, siempre me haces reír con tus ocurrencias. Y sí, la última foto es de cuando me quitaron las muelas.</p>
+  </div>
+
+<div class="separador">💖</div>
+<h2>Momentos lindos</h2>
+<div class="momentos">
+  <div class="deseo-container">
+    <img src="imagenmes4.webp" alt="estrella fugaz" class="estrella">
+    <p class="deseo-texto">Haber encontrado a Vaca Fiesta 🐮🪩</p>
+  </div>
+</div>
+
+
+  <div class="separador">🎥</div>
+<h2>Video del mes</h2>
+<video controls style="width: 30%;">
+  <source src="starmes4.mp4" type="video/mp4">
+  Tu navegador no puede reproducir el video.
+</video>
+
+<div style="margin-top: 40px;">
+  <button onclick="mostrarVideo()" style="background-color: #f9c74f; color: #000; border: none; padding: 10px 20px; font-size: 1em; border-radius: 10px; cursor: pointer;">
+    Bajo tu propio riesgo
+  </button>
+
+  <div id="videoSorpresa" style="display: none; margin-top: 20px;">
+    <video controls style="width: 40%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+      <source src="sopresames4.mp4" type="video/mp4">
+      Tu navegador no puede reproducir el video.
+    </video>
+  </div>
+</div>
+
+<script>
+  function mostrarVideo() {
+    document.getElementById("videoSorpresa").style.display = "block";
+  }
+</script>
+
+
+  <div class="botones-meses">
+    <a class="volver" href="mes3.html">← Mes anterior</a>
+    <a class="volver" href="index.html">Página principal</a>
+    <a class="volver" href="mes5.html">Siguiente mes →</a>
+  </div>
+</body>
+</html>

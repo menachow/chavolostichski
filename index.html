@@ -1,0 +1,268 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Primer Año</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #d6eaf8;
+      text-align: center;
+      padding: 20px;
+      color: #212f3c;
+    }
+
+    /* Video de fondo */
+    #videoFondo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    h1 {
+      color: #154360;
+    }
+
+    .intro {
+      font-size: 1.2em;
+      padding: 0 10px;
+      margin-bottom: 30px;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 15px;
+      display: inline-block;
+    }
+
+    /* Carrusel */
+    .carrusel {
+      max-width: 300px;
+      margin: 30px auto 10px;
+      position: relative;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 15px;
+      padding: 10px;
+    }
+
+    .carrusel img {
+      width: 100%;
+      border-radius: 15px;
+      display: none;
+    }
+
+    .carrusel img.activa {
+      display: block;
+    }
+
+    .botones {
+      margin-top: 10px;
+    }
+
+    .botones button {
+      padding: 8px 12px;
+      margin: 0 5px;
+      border: none;
+      border-radius: 8px;
+      background-color: #aed6f1;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .botones button:hover {
+      background-color: #d6eaf8;
+      transform: scale(1.05);
+    }
+
+    .spotify, .carta {
+      margin: 30px auto;
+      max-width: 600px;
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 15px;
+      border-radius: 15px;
+    }
+
+    .carta {
+      background-image: url('fondo-carta.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    }
+
+    .spotify a, .carta a {
+      display: inline-block;
+      margin-top: 10px;
+      background-color: #aed6f1;
+      color: black;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 1em;
+      transition: all 0.3s ease;
+    }
+
+    .spotify a:hover, .carta a:hover {
+      background-color: #d6eaf8;
+      transform: scale(1.05);
+    }
+
+    /* Línea del tiempo horizontal con imágenes */
+
+.timeline-h p:first-of-type {
+  margin-bottom: 30px;
+  width: 100%;
+  text-align: center;
+}
+*
+    .timeline-h {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 40px auto;
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 1100px;
+    }
+
+    .timeline-h .evento {
+      width: 140px;
+      text-align: center;
+      border-radius: 15px;
+      transition: transform 0.3s;
+    }
+
+    .timeline-h .evento:hover {
+      transform: scale(1.05);
+    }
+
+    .timeline-h img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    .timeline-h a {
+      text-decoration: none;
+      color: #154360;
+      font-weight: bold;
+      transition: transform 0.3s ease;
+    }
+
+    .timeline-h a:hover {
+      transform: scale(1.05);
+      color: #2471a3;
+    }
+
+    .timeline-h p {
+      margin: 5px 0;
+      font-size: 0.9em;
+    }
+.evento img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  transition: transform 0.3s;
+}
+
+.evento img:hover {
+  transform: scale(1.05);
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- 🎥 Video de fondo -->
+  <video autoplay muted loop id="videoFondo">
+    <source src="videoprincipal.mp4" type="video/mp4">
+    Tu navegador no puede reproducir el video.
+  </video>
+
+  <h1>💖 Feliz Primer Año 💖</h1>
+
+  <p class="intro">
+    Hola Chavolostichki 💙<br>
+    Bienvenido a este rincón que tu ingeniera de confianza creó con todo el corazón de vaca para guardar lo que hemos vivido durante nuestro primer año juntos. Aquí están nuestras risas, fotos, y algunas otras cosas que te quiero dedicar como cartas y momentos que quiero que nunca olvidemos.<br><br>
+    Espero que cada parte te saque una sonrisa, espero te guste este regalo un poco más diferente a los demás. Feliz primer año de muchos. Te amo con locura &lt;3!
+  </p>
+
+  <!-- 📸 Carrusel de imágenes -->
+  <div class="carrusel">
+    <img src="img1principal.jpg" class="activa" alt="Foto 1">
+    <img src="img2principal.jpg" alt="Foto 2">
+    <img src="img3principal.jpg" alt="Foto 3">
+    <img src="img4principal.jpg" alt="Foto 4">
+    <img src="img5principal.jpg" alt="Foto 5">
+    <div class="botones">
+      <button onclick="anterior()">←</button>
+      <button onclick="siguiente()">→</button>
+    </div>
+  </div>
+
+  <!-- 🎶 Playlist -->
+  <div class="spotify">
+    <p>Hice esta playlist con nuestros gustos combinados para poderla escuchar en el carro y que siempre escuchemos lo que nos gusta (sé que no tienes spotify pero es para escucharla desde mi celular):</p>
+    <a href="https://open.spotify.com/playlist/6Mv4fA3FiII3ALsKqcpTJh?si=s_mvuua-RumBYLsQjRx_wA&pi=Rtj7MKEASfCXP&pt=1757360d50612dc0e841a5b74a1b5325" target="_blank">Escúchala en Spotify</a>
+  </div>
+
+  <!-- 💌 Carta especial -->
+  <div class="carta">
+    <p>Abrirla en caso de emergencia, para cuando te sientas triste (porque me extrañas)</p>
+    <a href="carta1.html">Lease en caso de emergencia 💌</a>
+  </div>
+
+  <!-- 🕒 Línea del tiempo horizontal -->
+  <h2> Meses juntos </h2>
+  <div class="timeline-h">
+    <p>Llamemosle a esto baúl de recuerdos, aquí está plasmado un año juntos que llevamos. Espero lo disfrutetes</p> <br>
+<div class="evento"><a href="mes0.html"><img src="thumbnail0.jpg"><p>Mes 0</p><p>Antes de ser novios</p></a></div>
+<div class="evento"><a href="mes1.html"><img src="thumbnail1.jpg"><p>Mes 1</p><p>Oct 2024</p></a></div>
+<div class="evento"><a href="mes2.html"><img src="thumbnail2.jpg"><p>Mes 2</p><p>Nov 2024</p></a></div>
+<div class="evento"><a href="mes3.html"><img src="thumbnail3.jpg"><p>Mes 3</p><p>Dic 2024</p></a></div>
+<div class="evento"><a href="mes4.html"><img src="thumbnail4.jpg"><p>Mes 4</p><p>Ene 2025</p></a></div>
+<div class="evento"><a href="mes5.html"><img src="thumbnail5.jpg"><p>Mes 5</p><p>Feb 2025</p></a></div>
+<div class="evento"><a href="mes6.html"><img src="thumbnail6.jpg"><p>Mes 6</p><p>Mar 2025</p></a></div>
+<div class="evento"><a href="mes7.html"><img src="thumbnail7.jpg"><p>Mes 7</p><p>Abr 2025</p></a></div>
+<div class="evento"><a href="mes8.html"><img src="thumbnail8.jpg"><p>Mes 8</p><p>May 2025</p></a></div>
+<div class="evento"><a href="mes9.html"><img src="thumbnail9.jpg"><p>Mes 9</p><p>Jun 2025</p></a></div>
+<div class="evento"><a href="mes10.html"><img src="thumbnail10.jpg"><p>Mes 10</p><p>Jul 2025</p></a></div>
+<div class="evento"><a href="mes11.html"><img src="thumbnail11.jpg"><p>Mes 11</p><p>Ago 2025</p></a></div>
+<div class="evento"><a href="mes12.html"><img src="thumbnail12.jpg"><p>Mes 12</p><p>Sep 2025</p></a></div>
+
+  </div>
+
+  <!-- Carrusel Script -->
+  <script>
+    let actual = 0;
+    const imagenes = document.querySelectorAll('.carrusel img');
+
+    function mostrarImagen(index) {
+      imagenes.forEach((img, i) => {
+        img.classList.toggle('activa', i === index);
+      });
+    }
+
+    function siguiente() {
+      actual = (actual + 1) % imagenes.length;
+      mostrarImagen(actual);
+    }
+
+    function anterior() {
+      actual = (actual - 1 + imagenes.length) % imagenes.length;
+      mostrarImagen(actual);
+    }
+  </script>
+
+</body>
+</html>

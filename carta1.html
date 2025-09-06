@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta Especial</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --color-azul1: #d0e8f2;
+      --color-azul2: #a2d2ff;
+      --color-texto: #2c3e50;
+
+      --color-fondo-secreto: #1b0000;
+      --color-texto-secreto: #ff4d4d;
+      --color-borde-secreto: #800000;
+      --color-boton-secreto: #ff0000;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(to bottom, var(--color-azul1), var(--color-azul2));
+      color: var(--color-texto);
+      padding: 30px;
+      text-align: center;
+      transition: all 0.8s ease;
+    }
+
+    .carta {
+      background: #ffffffcc;
+      border: 2px dashed #7fb3d5;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.5s ease;
+    }
+
+    h1 {
+      color: #2e86c1;
+      margin-bottom: 10px;
+    }
+
+    .mensaje {
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+
+    .entrada {
+      margin-top: 40px;
+    }
+
+    input[type="password"] {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1em;
+    }
+
+    button {
+      margin-left: 10px;
+      padding: 8px 15px;
+      background-color: #aed6f1;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    a.volver {
+      display: inline-block;
+      margin-top: 40px;
+      text-decoration: none;
+      background-color: #aed6f1;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: black;
+      font-size: 1em;
+      transition: transform 0.2s;
+    }
+
+    a.volver:hover {
+      transform: scale(1.03);
+    }
+
+    /* Estilos cuando se activa el modo secreto */
+    body.secreto {
+      background: #000000;
+      color: var(--color-texto-secreto);
+    }
+
+    body.secreto .carta {
+      background: #1a0000;
+      border: 2px solid var(--color-borde-secreto);
+    }
+
+    body.secreto h1 {
+      color: var(--color-texto-secreto);
+    }
+
+    body.secreto button, body.secreto a.volver {
+      background-color: var(--color-boton-secreto);
+      color: white;
+    }
+
+    body.secreto .mensaje {
+      color: #ffcccc;
+    }
+
+    .revelador {
+      width: 150px;
+      height: 150px;
+      background: #111;
+      color: white;
+      font-size: 2.5em;
+      border-radius: 10px;
+      margin: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+
+    .revelador:hover {
+      transform: scale(1.05);
+    }
+
+    .galeria {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      justify-content: flex-start;
+      padding: 10px;
+      gap: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="carta" id="contenido">
+    <h1>💌 Para cuando me extrañes 💌</h1>
+    <p class="mensaje">
+Hola amor,<br><br>
+Si estás leyendo esto, quizás no es tu mejor día… tal vez me extrañas, tal vez no estamos juntos, pero quiero que sepas algo con certeza: te amo con todo lo que soy. Esta carta es mi forma de abrazarte cuando no puedo hacerlo en persona, de recordarte lo importante que eres para mí y lo feliz que me haces.<br><br>
+Amor… una palabra que muchos temen, pero que yo he sentido de verdad contigo. La vida me enseñó que por más que uno planee todo, siempre llega alguien que lo cambia todo. Y tú, desde el primer momento, fuiste eso: el cambio más hermoso, la locura más bonita, el caos más tierno. Lo único que lamento es no haberte conocido antes.<br><br>
+Yo estaba tan decidida a que no pasara nada, a “esperar el momento correcto”, pero contigo fue diferente. Todo fue tan espontáneo, tan “ahora o nunca”... y qué bueno que fue ahora. Fue la mejor decisión de mi vida y no ha pasado un solo día en el que me arrepienta.<br><br>
+Me duele que a veces no veas lo increíble que eres. Si tan solo pudieras verte como yo te veo, entenderías por qué te admiro tanto. Eres atento, cariñoso, guapo, gracioso y con un corazón tan noble que da ganas de quedárselo para siempre. No necesitas la aprobación de nadie porque tú, solo por ser tú, ya eres suficiente.<br><br>
+Me haces sentir segura, feliz y viva. Me haces reír cuando no quiero, me entiendes sin que hable, me haces sentir deseada sin tener que tocarme, y amada solo con tu existencia.<br><br>
+Sin ti, claro que la vida sigue… pero contigo la vida es más bonita. No es que te necesite, es que te elijo, todos los días. Te elijo por cómo me haces sentir, por lo que somos juntos y por lo que quiero seguir construyendo contigo.<br><br>
+Quiero ser una mejor persona por ti y para ti. Quiero que siempre te sientas amado, respetado y valorado. Que sepas que mi amor no es pasajero, no es débil, no es a medias: es completo, intenso y real.<br><br>
+No quiero que ninguna otra mujer piense que puede tener lo que es mío solo porque tú seas amable o lindo. Quiero darte lo mejor de mí, y también necesito saber que tú me eliges con la misma fuerza, que cuidas mis sentimientos como yo cuido los tuyos.<br><br>
+José… me encanta estar de pulga contigo. Pero también amo cuando me mandas audios contándome tu día, o cuando me pides que te cuente el mío. Me haces sentir especial incluso en los detalles más pequeños, y eso es lo que más valoro.<br><br>
+Así que si hoy estás triste, abrumado o simplemente con el corazón apretado… aquí estoy. Leyéndote en voz bajita desde esta carta, abrazándote con cada palabra, recordándote que te amo y siempre lo haré.
+    </p>
+
+    <div class="entrada">
+      <p><strong>Solo porque me extrañas y estás teniendo un mal día. <br> La contraseña es la cantidad de amor que te tengo </strong></p>
+      <form onsubmit="verSecreto(); return false;">
+        <input type="password" id="clave" placeholder="Ingresa la contraseña">
+        <button type="submit">Ver</button>
+      </form>
+    </div>
+
+    <a class="volver" href="index.html">← Volver a la página principal</a>
+    <br>
+    <a class="volver" href="carta1.html">← Volver a la carta más bonita</a>
+  </div>
+
+<script>
+function verSecreto() {
+  const clave = document.getElementById("clave").value;
+  const body = document.body;
+  const contenido = document.getElementById("contenido");
+
+  if (clave === "89400") {
+    body.classList.add("secreto");
+
+    contenido.innerHTML = `
+      <h1>🔒 Tú espacio privado 🔒</h1>
+      <p class="mensaje">Ahora sí amor, si estás teniendo un mal día espero que estas fotos te ayuden hoy y siempre 💋</p>
+      <div class="galeria">
+        ${[1,2,3,4,5].map((n, i) => `
+          <div class="revelador" onclick="revelarFoto(this, 'hidden${n}.jpg')">
+            🐮
+          </div>
+        `).join('')}
+      </div>
+      <div id="foto-activa"></div>
+      <a class="volver" href="index.html">← Volver a la página principal</a><br>
+      <a class="volver" href="carta1.html">← Contenido Family Friendly</a>
+    `;
+  } else {
+    alert("Contraseña incorrecta 💔");
+  }
+}
+
+function revelarFoto(elemento, src) {
+  const galeria = document.querySelectorAll('.revelador');
+  galeria.forEach(div => {
+    if (div !== elemento) div.innerHTML = '🐮';
+  });
+  if (elemento.dataset.abierto === "true") {
+    elemento.innerHTML = '🐮';
+    elemento.dataset.abierto = "false";
+  } else {
+    elemento.innerHTML = `<img src="${src}" style="width:150px;border-radius:10px;">`;
+    elemento.dataset.abierto = "true";
+  }
+}
+</script>
+</body>
+</html>

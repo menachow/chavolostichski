@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mes 10 — Alas y Chispas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fuentes con vibra vikinga/fantasía -->
+  <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --verde-chimuelo:#30e3a8;
+      --azul-noche:#0a1224;
+      --teal:#0f2b39;
+      --dorado:#e3c373;
+      --tinta:#eaf6ff;
+    }
+
+    /* ===== Fondo noche + textura de escamas sutil ===== */
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--tinta);
+      background:
+        radial-gradient(1200px 600px at 50% 10%, #14233d 0%, #091120 55%, #050910 100%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 8px, rgba(255,255,255,0) 8px 16px);
+      font-family:"Quicksand", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      text-align:center;
+      overflow-x:hidden;
+    }
+    /* estrellitas */
+    body::before{
+      content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(2px 2px at 20% 35%, #fff 70%, transparent 71%),
+        radial-gradient(1.5px 1.5px at 60% 70%, #fff 70%, transparent 71%),
+        radial-gradient(1.5px 1.5px at 80% 20%, #fff 70%, transparent 71%),
+        radial-gradient(1.2px 1.2px at 35% 80%, #fff 70%, transparent 71%),
+        radial-gradient(1.2px 1.2px at 45% 50%, #fff 70%, transparent 71%);
+      opacity:.5;
+    }
+
+    header{ padding:26px 16px 8px; }
+    .titulo{
+      font-family:"Uncial Antiqua", serif;
+      font-size:clamp(28px, 6vw, 48px);
+      color:var(--verde-chimuelo);
+      text-shadow:0 0 14px rgba(48,227,168,.55), 0 0 28px rgba(48,227,168,.25);
+      letter-spacing:.03em;
+      margin:0;
+    }
+    .sub{
+      margin:4px 0 0;
+      color:#a9d5ff; opacity:.9;
+      font-size:clamp(14px, 3vw, 18px);
+    }
+
+    /* separador "llama" */
+    .separador{
+      width:min(680px, 86vw);
+      height:6px; margin:26px auto 12px; border-radius:999px;
+      background:linear-gradient(90deg,#061018, #1aa77c, #30e3a8, #1aa77c, #061018);
+      box-shadow:0 0 16px rgba(48,227,168,.45), 0 0 28px rgba(48,227,168,.25);
+    }
+
+    h2{
+      margin:10px 0 8px;
+      color:var(--dorado);
+      font-family:"Uncial Antiqua", serif;
+      letter-spacing:.02em;
+      text-shadow:0 0 10px rgba(227,195,115,.35);
+    }
+
+    /* ===== Carta en pergamino ===== */
+    .pergamino{
+      width:min(820px, 92vw);
+      margin:10px auto 0;
+      padding:18px 18px;
+      background:linear-gradient(#f0e3c3, #e7d3a4);
+      color:#2d1f0c;
+      border-radius:12px;
+      border:2px solid #caa96b;
+      box-shadow:
+        0 0 0 2px rgba(0,0,0,.15) inset,
+        0 10px 30px rgba(0,0,0,.35),
+        0 0 30px rgba(227,195,115,.18);
+      text-align:left;
+      line-height:1.7;
+      font-size:clamp(16px, 2.4vw, 18px);
+      position:relative;
+    }
+    .pergamino:before,.pergamino:after{
+      content:""; position:absolute; left:14px; right:14px; height:10px; border-radius:8px;
+      background:linear-gradient(#c6a86d, #a88448);
+      filter:blur(.4px);
+    }
+    .pergamino:before{ top:-6px; }
+    .pergamino:after{ bottom:-6px; }
+
+    .marquesina{
+      margin:8px auto 14px; padding:8px 12px; width:max-content;
+      background:rgba(15,43,57,.5);
+      color:var(--tinta); border:1px solid rgba(48,227,168,.35); border-radius:12px;
+      box-shadow:0 0 14px rgba(48,227,168,.25) inset;
+      font-weight:700;
+    }
+
+    /* ===== Huevo de dragón (sorpresa) ===== */
+    .huevo-box{ margin:16px auto 0; text-align:center; }
+    .huevo{
+      width:120px; height:160px;
+      background: radial-gradient(circle at 30% 30%, #3fffd1 0 12%, transparent 13% 100%),
+                  radial-gradient(circle at 70% 60%, #2fd5a9 0 10%, transparent 11% 100%),
+                  #0d1c24;
+      border:3px solid #1aa77c;
+      border-radius:60% 60% 55% 55% / 70% 70% 45% 45%;
+      box-shadow:0 0 18px rgba(48,227,168,.45), 0 0 40px rgba(48,227,168,.25);
+      margin:0 auto;
+      cursor:pointer;
+      transition:transform .25s ease, box-shadow .25s ease;
+    }
+    .huevo:hover{ transform:translateY(-3px) scale(1.03); }
+    .tesoro{
+      display:none; margin-top:14px;
+      background:#0b1a22; border:1px solid #1d3846; border-radius:12px;
+      width:min(520px, 90vw); padding:12px;
+      box-shadow:0 0 22px rgba(48,227,168,.15) inset;
+      margin-left:auto; margin-right:auto;
+    }
+    .tesoro img{ width:100%; border-radius:10px; display:block; }
+
+    /* ===== Galería ===== */
+    .galeria{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+      gap:14px;
+      width:min(1000px, 92vw);
+      margin:10px auto 0;
+    }
+    .foto{
+      background:#0b1a22; border:1px solid #1d3846; border-radius:12px; padding:8px;
+      box-shadow:0 0 0 1px #0e2a35 inset, 0 0 18px rgba(48,227,168,.12), 0 0 28px rgba(48,227,168,.08);
+      transition:transform .2s ease, box-shadow .25s ease;
+    }
+    .foto:hover{ transform:translateY(-3px); box-shadow:0 0 0 1px #19404f inset, 0 0 26px rgba(48,227,168,.28); }
+    .foto img{ width:100%; height:200px; object-fit:cover; border-radius:10px; display:block; }
+    .foto p{ margin:8px 2px 2px; color:#bfefff; font-size:.95em; }
+
+    /* ===== Paneles ===== */
+    .panel{
+      background:#0b1a22; border:1px solid #1d3846; border-radius:12px;
+      padding:16px; width:min(780px, 92vw); margin:14px auto 0;
+      box-shadow:0 0 22px rgba(48,227,168,.12) inset; color:#def7ff; text-align:left;
+    }
+
+    /* ===== Video compacto ===== */
+    .video-mes{
+      width:90%; max-width:420px; border-radius:12px; background:#000;
+      box-shadow:0 0 18px rgba(48,227,168,.25);
+    }
+
+    /* Navegación */
+    .nav{ margin:30px 0 26px; }
+    a.volver{
+      display:inline-block; margin:18px 8px 0; padding:10px 18px;
+      background:#0e1b22; color:var(--tinta); border:1px solid #1d3846; border-radius:10px;
+      text-decoration:none; transition:.25s transform,.25s background,.25s box-shadow;
+      box-shadow:0 0 10px rgba(48,227,168,.1) inset;
+    }
+    a.volver:hover{ transform:translateY(-1px); background:#12242d; box-shadow:0 0 16px rgba(48,227,168,.18) inset; }
+
+    @media (max-width:600px){
+      .foto img{ height:170px; }
+      .pergamino{ padding:16px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="titulo">ALAS Y CHISPA — MES 10</h1>
+    <p class="sub"><marquee behavior="alternate" scrollamount="3">💚 “Yo elijo a mi dragón (tú) todos los días.” 💚</marquee></p>
+  </header>
+
+  <div class="separador"></div>
+  <h2>Carta del mes</h2>
+
+  <!-- Carta en pergamino -->
+  <div class="pergamino">
+    <div class="marquesina">Bitácora de jinetes — nosotros 🐉</div>
+    Este mes terminé uno de mis semestres más demandantes y tú estuviste ahí: cuidándome,
+    apoyándome y dándome alas cuando sentía que ya no podía. Gracias por estar en cada
+    desvelo, por hacerme sentir acompañada y por recordarme que soy más fuerte de lo que creo. Empezamos nuestros peli martes y desde ahí a pesar de la distancia, lo continuamos y seguimos haciendolo con pocas exepciones. 
+    <br><br>
+    Me regresé a Tampico unos días y estuvimos separados… y te extrañé muchísimo.
+    Aun así, seguiste conmigo, incluso a la distancia. Me apoyaste con todo lo de mi depa,
+    buscando soluciones, escuchándome y haciendo que las tormentas fueran menos fuertes.
+    <br><br>
+    Y entre todo, tuvimos magia: vimos <strong>Cómo entrenar a tu dragón y me volví a enamorar de Chimuelo… y de ti, por disfrutarlo conmigo. También gracias por apoyarme en mitravesía de hacer manualidades con arcilla, espero que lo que te hice te guste. Gracias por siempre conscentirme mis cosas y apoyarme, realmente me haces sentir valiosa.
+    <br><br>
+    Gracias por ser mi equipo, mi vikingo favorito y mi dragón guardián. Te amo.
+  </div>
+
+  <!-- Huevo de dragón sorpresa -->
+  <div class="huevo-box">
+    <p style="margin:12px 0 10px; opacity:.9">Toca el <strong>huevo de dragón</strong> para revelar tu dragón 🥚✨</p>
+    <div class="huevo" onclick="revelarTesoro()"></div>
+    <div id="tesoro" class="tesoro">
+      <img src="tesoro_mes10.jpg">
+      <p style="margin:8px 0 0; color:#bfefff;">Yo soy tu dragón 💚.</p>
+    </div>
+  </div>
+
+  <div class="separador"></div>
+  <h2>Galería del mes</h2>
+  <div class="galeria">
+    <div class="foto"><img src="mes10_1.jpg" alt="Foto 1"><p>Inicio de Peli Martes</p></div>
+    <div class="foto"><img src="mes10_2.jpg" alt="Foto 2"><p>Otro concierto juntos </p></div>
+    <div class="foto"><img src="mes10_3.jpg" alt="Foto 3"><p>Latin Mafia!</p></div>
+    <div class="foto"><img src="mes10_4.jpg" alt="Foto 4"><p>Mi escena favorita</p></div>
+    <div class="foto"><img src="mes10_5.jpg" alt="Foto 5"><p>Besitos besitos y MÁS BESITOS</p></div>
+    <div class="foto"><img src="mes10_6.jpg" alt="Foto 6"><p>Listos para la mejor película live action</p></div>
+  </div>
+
+  <div class="separador"></div>
+  <h2>Momento random del mes</h2>
+  <div class="panel">
+    <p>Cuando te diste cuenta que yo definitivamente soy chimuelo y el porqué de muchas cosas que me gustan, soy como su personalidad y te encanta</p>
+  </div>
+
+  <div class="separador"></div>
+  <h2>Lo más bonito</h2>
+  <div class="panel">
+    <p>Que, incluso con distancia y problemas, me hiciste sentir segura y cuidada.💚</p>
+  </div>
+
+  <div class="separador"></div>
+  <h2>Celebrando tus 2 victorias contra las mías :D</h2>
+  <video class="video-mes" controls playsinline preload="metadata" poster="">
+    <source src="video_mes10.mp4" type="video/mp4" />
+    Tu navegador no puede reproducir el video.
+  </video>
+
+  <div class="nav">
+    <a class="volver" href="mes9.html">← Mes anterior</a>
+    <a class="volver" href="index.html">Página principal</a>
+    <a class="volver" href="mes11.html">Siguiente mes →</a>
+  </div>
+
+  <script>
+    function revelarTesoro(){
+      const box = document.getElementById('tesoro');
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
+

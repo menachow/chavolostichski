@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mes 6</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root{
+      --azul-fondo:#d6eaf8;
+      --azul-osc:#154360;
+      --azul-txt:#212f3c;
+      --azul-card:#aed6f1;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--azul-fondo);
+      text-align: center;
+      padding: 20px;
+      color: var(--azul-txt);
+    }
+
+    h1 { color: var(--azul-osc); }
+
+    h2 {
+      margin-top: 30px; /* fix de margin-tp */
+      color: #1b4f72;
+    }
+
+    p { font-size: 1.1em; padding: 0 10px; }
+
+    .momentos {
+      background-color: var(--azul-card);
+      border-radius: 15px;
+      padding: 15px;
+      margin: 20px auto;
+      max-width: 700px;
+    }
+
+    .separador { font-size: 2em; margin: 30px 0 10px; }
+
+    a.volver {
+      display: inline-block;
+      margin-top: 30px;
+      text-decoration: none;
+      background-color: var(--azul-card);
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: black;
+      font-size: 1em;
+      transition: transform .2s ease;
+    }
+    a.volver:hover { transform: scale(1.03); }
+
+    .botones-meses { margin-top: 60px; }
+
+    /* ===== Galería en mosaico uniforme ===== */
+    .mosaico-galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      padding: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .mosaico-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      background: #000;          /* para que el recorte se vea prolijo */
+      aspect-ratio: 3 / 4;       /* todas las tarjetas con la misma proporción */
+    }
+
+    .mosaico-item img,
+    .mosaico-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;         /* recorta bonito sin deformar */
+      display: block;
+    }
+
+    /* Los bloques de video ocupan 2 columnas solo en pantallas grandes */
+    @media (min-width: 900px) {
+.mosaico-item video {
+  width: 90%;      /* menos que el 100% */
+  height: 90%;     /* proporcional */
+  object-fit: contain; /* no recorta, solo ajusta */
+  border-radius: 12px;
+}
+    }
+
+    /* ===== Video “del mes” responsivo ===== */
+    .video-mes {
+      width: 90%;
+      max-width: 800px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      background: #000;
+      margin: 0 auto;
+    }
+
+    /* ===== Mobile tweaks ===== */
+    @media (max-width: 600px) {
+      body { padding: 16px; }
+      .momentos { max-width: 95%; }
+      .separador { margin: 24px 0 8px; }
+    }
+
+    /* Respeto a usuarios que piden menos animación (por si pones animaciones después) */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <h1><marquee>💙 Mes 6 - 6 de Marzo 2025 💙</marquee></h1>
+
+  <p>
+    Me imaginaba muchas veces tener a alguien con quien compartir mis momentos más lindos, y por mucho tiempo pensé que era mi familia pero cuando llegaste a mi vida me di cuenta que también era un privilegio el que estuvieras conmigo cuidándome y acompañándome en todos mis logros, muchas gracias por estar, siéndote honesta estoy escribiendo esta carta después de nuestro aniversario pero porque quería que pasara todavía mi cumpleaños y verdaderamente me diste la sorpresa más increíble del mundo, hiciste mi cumpleaños especial, me trataste como princesa y realmente le doy gracias. Gracias por estar para mí cuando perdí a mi compañera de 10 años y portarte increíble, muchas veces siento que cuando estoy deprimida o tengo pensamientos intrusivos malos en mi cabeza te enojabas o molestabas porque no te decía, me gusta que ya estás cambiando y eres más comprensivo. Te amo y ya quiero que sea tu cumpleaños para regresártelo!
+  </p>
+
+  <div class="separador">📸🎥</div>
+  <h2>Galería del mes</h2>
+
+  <div class="mosaico-galeria">
+    <div class="mosaico-item">
+      <img src="mes6_1.jpg" alt="Foto 1" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="mosaico-item video">
+      <video src="mes6_1.mp4" controls playsinline preload="metadata"></video>
+    </div>
+
+    <div class="mosaico-item">
+      <img src="mes6_2.jpg" alt="Foto 2" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="mosaico-item">
+      <img src="mes6_3.jpg" alt="Foto 3" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="mosaico-item video">
+      <video src="mes6_2.mp4" controls playsinline preload="metadata"></video>
+    </div>
+
+    <div class="mosaico-item">
+      <img src="mes6_4.jpg" alt="Foto 4" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="mosaico-item">
+      <img src="mes6_5.jpg" alt="Foto 5" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="mosaico-item video">
+      <video src="mes6_3.mp4" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+
+  <div class="separador">🎲</div>
+  <h2>Momentos randoms</h2>
+  <div class="momentos">
+    <p>¡El karaoke con tus amigos! Como ibamos a saber que terminariamos cantando como si fuéramos duetazo en tour. Afinación dudosa, diversión garantizada 😂. </p>
+  </div>
+
+  <div class="separador">💖</div>
+  <h2>Momentos lindos</h2>
+  <div class="momentos">
+    <p>Ese día que lloré por Mel y no dijiste nada, solo me abrazaste fuerte. Ese silencio fue el momento más lindo porque me sentí comprendida ❤️..</p>
+  </div>
+
+  <div class="separador">🎥</div>
+  <h2>Video del mes</h2>
+  <video class="video-mes" controls playsinline preload="metadata" poster="">
+    <source src="starmes6.mp4" type="video/mp4" />
+    Tu navegador no puede reproducir el video.
+  </video>
+
+  <div class="botones-meses">
+    <a class="volver" href="mes5.html">← Mes anterior</a>
+    <a class="volver" href="index.html">Página principal</a>
+    <a class="volver" href="mes7.html">Siguiente mes →</a>
+  </div>
+
+ </body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mes 9 — Star Love</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tipos sci-fi (Google Fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=News+Cycle:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --sw-yellow:#ffe81f;
+      --sw-blue:#34c3ff;
+      --sw-red:#ff3b3b;
+      --sw-purple:#b388ff;
+      --ink:#f1f1f1;
+    }
+
+    /* ===== Fondo espacio con estrellas ===== */
+    body{
+      margin:0;
+      font-family: "News Cycle", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 20% 20%, #111 0 35%, #000 36%),
+                  radial-gradient(circle at 80% 30%, #0b0b0b 0 40%, #000 41%),
+                  #000;
+      min-height:100vh;
+      text-align:center;
+      overflow-x:hidden;
+    }
+    /* capa de estrellitas */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        radial-gradient(2px 2px at 20% 30%, #fff 70%, transparent 71%),
+        radial-gradient(1.5px 1.5px at 60% 70%, #fff 70%, transparent 71%),
+        radial-gradient(1.5px 1.5px at 80% 20%, #fff 70%, transparent 71%),
+        radial-gradient(1.2px 1.2px at 30% 80%, #fff 70%, transparent 71%),
+        radial-gradient(1.2px 1.2px at 45% 45%, #fff 70%, transparent 71%);
+      opacity:.7;
+      pointer-events:none;
+      z-index:-1;
+    }
+
+    header{
+      padding:24px 16px 8px;
+    }
+
+    .sw-title{
+      font-family:"Orbitron", sans-serif;
+      font-weight:900;
+      letter-spacing:.06em;
+      color:var(--sw-yellow);
+      font-size:clamp(28px, 6vw, 48px);
+      text-shadow:0 0 12px rgba(255,232,31,.5);
+      margin:0 0 6px;
+    }
+    .sub{
+      color:#b0c7ff;
+      font-size:clamp(14px, 3vw, 18px);
+      opacity:.9;
+      margin:0;
+    }
+
+    /* ===== Separador sable de luz ===== */
+    .separador{
+      margin:28px auto 10px;
+      width:min(680px, 86vw);
+      height:6px;
+      border-radius:999px;
+      background: linear-gradient(90deg,#111 0 10%,
+                 var(--sw-blue) 10% 90%, #111 90% 100%);
+      box-shadow:0 0 14px var(--sw-blue), 0 0 24px var(--sw-blue);
+    }
+
+    h2{
+      margin-top:18px; /* fix */
+      font-family:"Orbitron", sans-serif;
+      color:var(--sw-yellow);
+      text-shadow:0 0 10px rgba(255,232,31,.45);
+      letter-spacing:.05em;
+    }
+
+    a.volver{
+      display:inline-block;
+      margin:24px 8px 0;
+      padding:10px 18px;
+      background:#0e0e0e;
+      color:var(--ink);
+      border:1px solid #333;
+      border-radius:10px;
+      text-decoration:none;
+      transition:.25s transform, .25s box-shadow, .25s background;
+      box-shadow:0 0 10px rgba(255,255,255,.08) inset;
+    }
+    a.volver:hover{ transform: translateY(-1px); background:#151515; box-shadow:0 0 16px rgba(255,255,255,.12) inset; }
+
+    /* ===== Opening crawl ===== */
+    .crawl-wrapper{
+      perspective: 600px;
+      height: 65vh;
+      max-height: 720px;
+      overflow:hidden;
+      margin: 0 auto;
+      width:min(900px, 92vw);
+      position:relative;
+    }
+    .crawl-start{
+      font-family:"News Cycle", sans-serif;
+      color:#a8d8ff;
+      font-size:clamp(14px, 2.8vw, 18px);
+      margin-bottom:14px;
+      opacity:.9;
+    }
+    .crawl{
+      position:absolute;
+      bottom:-10%;
+      width: 100%;
+      transform-origin: 50% 100%;
+      transform: rotateX(20deg);
+      color:var(--sw-yellow);
+      font-family:"News Cycle", sans-serif;
+      font-weight:700;
+      letter-spacing:.02em;
+      text-align:justify;
+      line-height:1.6;
+      font-size:clamp(16px, 2.6vw, 22px);
+      text-shadow:0 0 6px rgba(255,232,31,.25);
+      animation: crawl 42s linear forwards;
+      padding: 0 10%;
+    }
+    .episode{
+      text-align:center;
+      margin-bottom:10px;
+      font-family:"Orbitron", sans-serif;
+      letter-spacing:.08em;
+    }
+    @keyframes crawl{
+      0%   { bottom:-10%; }
+      100% { bottom: 130%; }
+    }
+
+    /* ===== Galería con marco neón ===== */
+    .galeria{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap:14px;
+      width:min(1000px, 92vw);
+      margin: 10px auto 0;
+    }
+    .foto{
+      background:#05060a;
+      border-radius:14px;
+      padding:8px;
+      box-shadow: 0 0 0 1px #1b1b1b inset,
+                  0 0 18px rgba(52,195,255,.18),
+                  0 0 30px rgba(179,136,255,.12);
+      transition: transform .2s ease, box-shadow .25s ease;
+    }
+    .foto:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 0 0 1px #2b2b2b inset,
+                  0 0 28px rgba(52,195,255,.35),
+                  0 0 38px rgba(179,136,255,.25);
+    }
+    .foto img{
+      width:100%; height:200px; object-fit:cover;
+      border-radius:10px; display:block;
+    }
+    .foto p{ margin:8px 2px 2px; color:#cbd6ff; font-size:.95em; }
+
+    /* ===== Tarjetas “momentos” estilo panel oscuro ===== */
+    .panel{
+      background:#0b0b0e;
+      border:1px solid #292a30;
+      border-radius:14px;
+      padding:16px;
+      width:min(780px, 92vw);
+      margin: 14px auto 0;
+      box-shadow: 0 0 22px rgba(52,195,255,.08) inset;
+      color:#dfe7ff;
+    }
+
+    /* ===== Video compacto ===== */
+    .video-mes{
+      width: 90%;
+      max-width: 420px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow:0 0 18px rgba(52,195,255,.25);
+      background:#000;
+    }
+
+    /* ===== Footer nav ===== */
+    .nav{
+      margin: 34px 0 26px;
+    }
+
+    @media (max-width:600px){
+      .crawl-wrapper{ height: 58vh; }
+      .foto img{ height: 170px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="sw-title">STAR&nbsp;LOVE — EPISODIO IX</div>
+    <p class="sub">“A long time ago in a galaxy far, far away…”</p>
+  </header>
+
+  <div class="separador"></div>
+
+  <!-- ===== OPENING CRAWL con tu carta ===== -->
+  <div class="crawl-wrapper" aria-label="Opening crawl">
+    
+    <div class="crawl">
+      <div class="episode">EPISODIO IX — NUESTRO MES 9</div>
+
+      Amor, llegamos a 9 meses y aunque el inicio de este mes fue medio complicado,
+      me gusta que al final siempre encontramos cómo estar mejor. No somos perfectos,
+      pero lo que me encanta es que seguimos caminando juntos y resolviendo todo lo
+      que se atraviesa.<br><br>
+
+      Este mes tuvimos de todo: desde ver al infiel de Christian Nodal y a la
+      rompe casas de Ángela Aguilar, hasta lo que para ti fue lo mejor… ¡empezamos
+      a ver Star Wars! Y sí, aunque me resistí un poquito, terminé disfrutando esas
+      películas contigo (y obvio tú feliz de que me gustaran). Me encanta cómo
+      nuestros mundos se mezclan.<br><br>
+
+      Sé que también hubo momentos donde sentí que no me querías tanto como yo a ti,
+      pero al final todo se acomoda, y me doy cuenta de que siempre lo resolvemos.
+      Y justo ahí está lo bonito: que aunque haya dudas o altibajos, al final elijo
+      seguir contigo y tú sigues eligiéndome a mí.<br><br>
+
+      Gracias por este noveno mes: por las risas, por los conciertos, por las
+      películas, por todo lo que compartimos. Te amo con locura, y me emociona
+      todo lo que aún nos falta vivir.
+    </div>
+  </div>
+
+  <div class="separador"></div>
+  <h2>Holo-fotos del mes</h2>
+
+  <!-- ===== GALERÍA ===== -->
+  <div class="galeria">
+    <div class="foto">
+      <img src="mes9_1.jpg" alt="Foto 1">
+    </div>
+    <div class="foto">
+      <img src="mes9_2.jpg" alt="Foto 2">
+    </div>
+    <div class="foto">
+      <img src="mes9_3.jpg" alt="Foto 3">
+    </div>
+    <div class="foto">
+      <img src="mes9_4.jpg" alt="Foto 4">
+    </div>
+    <div class="foto">
+      <img src="mes9_5.jpg" alt="Foto 5">
+    </div>
+  </div>
+
+  <div class="separador"></div>
+  <h2>Momento random del mes</h2>
+  <div class="panel">
+    <p>Yo no entendía por qué teníamos que ver las películas en “orden al revés” 🤯, 
+     pero ahora lo entiendo y amo verlas contigo. Se siente como si la historia 
+     cobrara sentido a tu lado, y me encanta que me compartas algo que te apasiona tanto. 💛 </p>
+  </div>
+
+  <div class="separador"></div>
+  <h2>Lo que más me marcó</h2>
+  <div class="panel">
+    <p>Que, incluso con altibajos, seguimos eligiéndonos. Eso es más fuerte que
+      cualquier Estrella de la Muerte. 💛</p>
+  </div>
+
+  <div class="separador"></div>
+  <h2>CRUZ AZUL CAMPEÓN !</h2>
+  <video class="video-mes" controls playsinline preload="metadata" poster="">
+    <source src="video_mes9.mp4" type="video/mp4" />
+    Tu navegador no puede reproducir el video.
+  </video>
+
+  <div class="nav">
+    <a class="volver" href="mes8.html">← Mes anterior</a>
+    <a class="volver" href="index.html">Página principal</a>
+    <a class="volver" href="mes10.html">Siguiente mes →</a>
+  </div>
+
+  <!-- Música opcional (silenciada por defecto en algunos navegadores) -->
+  <audio autoplay loop>
+    <source src="musica_mes9.mp3" type="audio/mpeg" />
+    Tu navegador no soporta audio.
+  </audio>
+</body>
+</html>

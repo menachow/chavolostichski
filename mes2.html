@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes 2</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d6eaf8;
+            text-align: center;
+            padding: 20px;
+            color: #212f3c;
+        }
+        h1 {
+            color: #154360;
+        }
+        h2 {
+            margin-tp: 30px;
+            color: #1b4f72;
+        }
+        p {
+            font-size: 1.1em;
+            padding: 0 10px;
+        }
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .foto {
+            margin: 10px;
+            max-width: 200px;
+        }
+        .foto img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .foto p {
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .momentos {
+            background-color: #aed6f1;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        .separador {
+            font-size: 2em;
+            margin: 30px 0 10px;
+        }
+        a.volver {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            background-color: #aed6f1;
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: black;
+            font-size: 1em;
+        }
+.botones-meses {
+  margin-top: 60px;
+}
+
+        video {
+  width: 70%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  background: #000;
+  max-width: 800px;
+}
+
+.collage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  padding: 10px 0;
+}
+
+.foto-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  cursor: pointer;
+  overflow: hidden;
+  border: 2px solid #ccc;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.foto-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.3s;
+}
+
+.frase {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  padding: 10px;
+  text-align: center;
+  transition: opacity 0.3s;
+}
+
+.foto-container.activa .frase {
+  opacity: 1;
+}
+    </style>
+</head>
+<body>
+    <h1> <marquee>💙 Mes 2 - 6 de Noviembre 2024 💙 </marquee></h1>
+
+    <p> Podríamos hablar de mil cosas y de cómo terminó nuestra relación en aquel entonces, pero lo que más recuerdo es que ese día en que volvimos a vernos, yo tenía tantas ganas de seguir contigo. Aun así, había una parte de mí que me decía que no debía regresar con alguien que me había hecho daño, no solo por lo que pasó esa noche, sino por actitudes que dolieron más de lo que se ve a simple vista. Ver cómo tratabas a tus amigas, cómo muchas veces parecían estar por encima de mí, aunque tú no lo vieras así, me rompía en silencio.<br><br>
+
+Y aún con todo eso, hoy solo puedo agradecer que si nos hayamos dado otra oportunidad. Porque sí, fue necesario separarnos para entendernos mejor. Tuvimos que perder lo que teníamos para valorarlo de verdad. <br><br>
+
+Tú podrías haberte rendido fácilmente. Yo también. Pero elegimos volver a intentarlo. Y eso dice mucho. Qué bueno que nos dimos otra oportunidad, porque qué triste hubiera sido mi vida sin ti.<br><br>
+
+Créme que no hay un solo día en el que no me sienta feliz por haberte elegido otra vez. Me haces reír, me haces sentir amada y, sobre todo, me haces sentir en casa. Y aunque aún seguimos aprendiendo y creciendo, lo importante es que lo estamos haciendo juntos.  </p>
+
+    <div class="separador">📸</div>
+    <h2>Fotos del mes</h2>
+
+ <div class="collage">
+  <div class="foto-container" onclick="toggleFrase(this)">
+    <img src="mes2_1.jpg" alt="Foto 1">
+    <div class="frase">El mejor concierto, gracias por enseñarme tu banda favorita</div>
+  </div>
+  <div class="foto-container" onclick="toggleFrase(this)">
+    <img src="mes2_2.jpg" alt="Foto 2">
+    <div class="frase">Aquí rescaté a Samantha, gracias por ayudarme en mis locuras</div>
+  </div>
+  <div class="foto-container" onclick="toggleFrase(this)">
+    <img src="mes2_3.jpg" alt="Foto 3">
+    <div class="frase">¿Porqué sonríes más viendo a Canales o con los legos?</div>
+  </div>
+  <div class="foto-container" onclick="toggleFrase(this)">
+    <img src="mes2_4.jpg" alt="Foto 4">
+    <div class="frase">Escapando de la realidad ;* o</div>
+  </div>
+  <div class="foto-container" onclick="toggleFrase(this)">
+    <img src="mes2_5.jpg" alt="Foto 5">
+    <div class="frase">Foto bonita de la Banda MS</div>
+  </div>
+  <div class="foto-container" onclick="toggleFrase(this)">
+    <img src="mes2_6.jpg" alt="Foto 6">
+    <div class="frase">Nuestra tradición de las camisas de concierto. NUNCA LA DEJEMOS DE HACER!</div>
+  </div>
+  <div class="foto-container" onclick="toggleFrase(this)">
+    <img src="mes2_7.jpg" alt="Foto 7">
+    <div class="frase">En ese momento el puré si estaba muy bueno</div>
+  </div>
+  <div class="foto-container" onclick="toggleFrase(this)">
+    <img src="mes2_8.jpg" alt="Foto 8">
+    <div class="frase">Este fue un día trágico no ganaste ningún partido y sucedieron cosas en tu carne asada pero yo fui feliz porque ese día me defendiste <3 </div>
+  </div>
+  <div class="foto-container" onclick="toggleFrase(this)">
+    <img src="mes2_9.jpg" alt="Foto 9">
+    <div class="frase">Un beso de la persona que más amo en un concierto que no te gusta. Gracias por llevarme y acompañarme a todos lados te amo</div>
+  </div>
+  <div class="foto-container" onclick="toggleFrase(this)">
+    <img src="mes2_10.jpg" alt="Foto 10">
+    <div class="frase">Que bonitos estamos</div>
+  </div>
+</div>
+
+<script>
+  function toggleFrase(el) {
+    document.querySelectorAll('.foto-container').forEach(f => {
+      if (f !== el) f.classList.remove('activa');
+    });
+    el.classList.toggle('activa');
+  }
+</script>
+
+
+    <div class="separador">🎲</div>
+    <h2>Momentos randoms</h2>
+    <div class="momentos">
+        <p>Literal WTF y porque nos compramos la camisa CON LOS INTEGRANTES de la Banda MS, todas las locuras contigo son más divertidad. Amo nuestra tradición, hay que empezar a usarlas todas :* Y gracias por comprarme merch aunque no vaya a un concierto. </p>
+    </div>
+
+    <div class="separador">💖</div>
+    <h2>Momentos lindos</h2>
+    <div class="momentos">
+        <p>No habernos dado por vencidos.</p>
+    </div>
+
+    <div class="separador">🎥</div>
+    <h2>Video del mes</h2>
+  <video controls style="width: 30%;">
+    <source src="starmes2.mp4" type="video/mp4">
+    Tu navegador no puede reproducir el video.
+  </video>
+
+<div class="botones-meses">
+  <a class="volver" href="mes1.html">← Mes anterior</a>
+  <a class="volver" href="index.html">Página principal</a>
+  <a class="volver" href="mes3.html">Siguiente mes →</a>
+</div>
+
+
+</body>
+</html>
